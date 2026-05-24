@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFL 入門完整指南</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  --nfl-red: #D03020;
+  --nfl-dark: #0a0a0a;
+  --nfl-gray: #1a1a1a;
+  --nfl-mid: #2a2a2a;
+  --nfl-border: #333;
+  --nfl-text: #e8e8e8;
+  --nfl-muted: #888;
+  --nfl-gold: #c8a840;
+  --nfl-afc: #2060b0;
+  --nfl-nfc: #208050;
+  --afc-east: #1a5099;
+  --afc-north: #2878c8;
+  --afc-south: #0e6648;
+  --afc-west: #4a8820;
+  --nfc-east: #882255;
+  --nfc-north: #c03870;
+  --nfc-south: #7a3808;
+  --nfc-west: #a06010;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--nfl-dark);
+  color: var(--nfl-text);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: var(--nfl-gray);
+  border-bottom: 2px solid var(--nfl-red);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.header-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #fff;
+  padding: 12px 24px;
+  background: var(--nfl-red);
+  margin-right: 20px;
+}
+.header-logo span { color: var(--nfl-gold); }
+.nav-tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  flex: 1;
+}
+.nav-tabs button {
+  background: none;
+  border: none;
+  color: var(--nfl-muted);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  padding: 16px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  letter-spacing: .5px;
+}
+.nav-tabs button:hover { color: var(--nfl-text); }
+.nav-tabs button.active {
+  color: #fff;
+  border-bottom-color: var(--nfl-red);
+  font-weight: 500;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--nfl-gray);
+  border-bottom: 1px solid var(--nfl-border);
+  padding: 40px 24px 32px;
+  text-align: center;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: #fff;
+}
+.hero-title span { color: var(--nfl-red); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--nfl-muted);
+  margin-top: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.hero-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.hero-badge {
+  font-size: 11px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--nfl-border);
+  color: var(--nfl-muted);
+  letter-spacing: 1px;
+}
+
+/* ===== MAIN CONTENT ===== */
+main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+
+.section { display: none; animation: fadeIn .2s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.section-title span { color: var(--nfl-red); }
+.section-desc {
+  color: var(--nfl-muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--nfl-border);
+}
+
+/* ===== TEAM GRIDS ===== */
+.conf-block { margin-bottom: 32px; }
+.conf-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.conf-afc { background: rgba(32,96,176,.2); color: #6aacf0; border: 1px solid rgba(32,96,176,.4); }
+.conf-nfc { background: rgba(32,128,80,.2); color: #6ad0a0; border: 1px solid rgba(32,128,80,.4); }
+
+.div-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.div-card {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.div-card-header {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.div-card-body { padding: 10px 12px; }
+.team-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.team-item:last-child { border-bottom: none; }
+.team-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.team-zh { font-size: 12px; color: var(--nfl-text); }
+.team-en { font-size: 10px; color: var(--nfl-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* AFC div colors */
+.div-afc-east .div-card-header { background: rgba(26,80,153,.35); color: #8abcf8; }
+.div-afc-north .div-card-header { background: rgba(40,120,200,.35); color: #8ac8ff; }
+.div-afc-south .div-card-header { background: rgba(14,102,72,.35); color: #7adbb8; }
+.div-afc-west .div-card-header  { background: rgba(74,136,32,.35); color: #a0d860; }
+/* NFC div colors */
+.div-nfc-east .div-card-header  { background: rgba(136,34,85,.35); color: #f0a0c8; }
+.div-nfc-north .div-card-header { background: rgba(192,56,112,.35); color: #f8a8cc; }
+.div-nfc-south .div-card-header { background: rgba(122,56,8,.35); color: #f0c880; }
+.div-nfc-west .div-card-header  { background: rgba(160,96,16,.35); color: #f5c860; }
+
+/* ===== SEASON SECTION ===== */
+.season-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 28px; }
+.stat-card {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--nfl-red); line-height: 1; }
+.stat-lbl { font-size: 12px; color: var(--nfl-muted); margin-top: 4px; letter-spacing: 1px; }
+
+.flow-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.flow-card {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-left: 3px solid var(--nfl-red);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.flow-card h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.flow-card p { font-size: 13px; color: var(--nfl-muted); line-height: 1.6; }
+
+/* ===== CHAMPIONS ===== */
+.champ-table { width: 100%; border-collapse: collapse; }
+.champ-table th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--nfl-muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--nfl-border);
+}
+.champ-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  font-size: 13px;
+}
+.champ-table tr.latest td { background: rgba(208,48,32,.07); }
+.champ-crown { color: var(--nfl-gold); font-weight: 700; }
+.champ-banner {
+  background: rgba(200,168,64,.1);
+  border: 1px solid rgba(200,168,64,.3);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--nfl-gold);
+  line-height: 1.7;
+}
+
+/* ===== FORMATION (field SVG) ===== */
+.formation-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.formation-tabs button {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  color: var(--nfl-muted);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.formation-tabs button.active {
+  background: var(--nfl-red);
+  border-color: var(--nfl-red);
+  color: #fff;
+  font-weight: 500;
+}
+.fview { display: none; }
+.fview.active { display: block; }
+.fview svg { width: 100%; border-radius: 10px; }
+
+.pos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 4px; }
+.pos-card {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.pos-abbr { font-size: 13px; font-weight: 700; }
+.pos-name { font-size: 11px; color: var(--nfl-muted); margin-top: 1px; }
+.pos-desc { font-size: 11px; color: #aaa; margin-top: 6px; line-height: 1.55; }
+
+/* ===== SCORING ===== */
+.score-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+.score-card {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.score-pts { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--nfl-red); line-height: 1; }
+.score-lbl { font-size: 13px; font-weight: 700; color: #fff; margin: 6px 0 4px; }
+.score-desc { font-size: 11px; color: var(--nfl-muted); line-height: 1.5; }
+.rule-box {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.rule-box h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.rule-box p { font-size: 13px; color: var(--nfl-muted); }
+.rule-box strong { color: var(--nfl-text); }
+
+/* ===== QB TABLE ===== */
+.player-table { width: 100%; border-collapse: collapse; }
+.player-table th {
+  text-align: left; font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--nfl-muted);
+  padding: 10px 14px; border-bottom: 1px solid var(--nfl-border);
+}
+.player-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 13px; }
+.player-table tr.elite { background: rgba(200,168,64,.08); }
+.player-table tr.elite td:first-child { font-weight: 700; color: var(--nfl-gold); }
+.player-table tr.legend { background: rgba(212,83,126,.08); }
+.player-table tr.legend td:first-child { font-weight: 700; color: #f0a0c8; }
+.tag {
+  display: inline-block; font-size: 10px; padding: 2px 8px;
+  border-radius: 10px; font-weight: 700; margin-left: 4px; vertical-align: middle;
+}
+.tag-elite { background: rgba(200,168,64,.2); color: var(--nfl-gold); border: 1px solid rgba(200,168,64,.4); }
+.tag-young { background: rgba(32,128,80,.2); color: #7adbb8; border: 1px solid rgba(32,128,80,.3); }
+.tag-vet   { background: rgba(40,100,180,.2); color: #8abcf8; border: 1px solid rgba(40,100,180,.3); }
+.tag-legend{ background: rgba(192,56,112,.2); color: #f8a8cc; border: 1px solid rgba(192,56,112,.3); }
+.qb-note {
+  margin-top: 12px; font-size: 12px; color: var(--nfl-muted);
+  background: var(--nfl-gray); border: 1px solid var(--nfl-border);
+  border-radius: 6px; padding: 12px 14px; line-height: 1.7;
+}
+
+/* ===== STARS ===== */
+.stars-block { margin-bottom: 28px; }
+.stars-block-title {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--nfl-red); font-weight: 700; margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--nfl-border);
+}
+.hawk-row { background: rgba(32,128,80,.1) !important; }
+.rookie-row { background: rgba(32,128,80,.08) !important; }
+.rookie-row td:first-child { color: #7adbb8 !important; }
+.hawk-row td:first-child { font-weight: 700; color: #7adbb8 !important; }
+
+/* ===== CARDS SECTION ===== */
+.card-types { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.card-type-item {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.card-type-tier {
+  display: inline-block; font-size: 10px; padding: 2px 10px;
+  border-radius: 10px; font-weight: 700; margin-bottom: 8px; letter-spacing: .5px;
+}
+.tier-entry { background: rgba(200,168,64,.15); color: var(--nfl-gold); border: 1px solid rgba(200,168,64,.3); }
+.tier-mid   { background: rgba(40,100,180,.15); color: #8abcf8; border: 1px solid rgba(40,100,180,.3); }
+.tier-top   { background: rgba(208,48,32,.15); color: #f08070; border: 1px solid rgba(208,48,32,.3); }
+.card-type-item h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.card-type-item p { font-size: 12px; color: var(--nfl-muted); line-height: 1.6; }
+
+.hot-box {
+  background: var(--nfl-gray);
+  border: 1px solid var(--nfl-border);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.hot-box h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.hot-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+  font-size: 13px;
+}
+.hot-item:last-child { border-bottom: none; }
+.hot-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+  color: var(--nfl-red); line-height: 1; min-width: 20px;
+}
+.hot-item-text { color: var(--nfl-muted); line-height: 1.5; }
+.hot-item-text strong { color: var(--nfl-text); }
+.cards-note {
+  margin-top: 14px; font-size: 12px; color: var(--nfl-muted);
+  background: rgba(200,168,64,.06); border: 1px solid rgba(200,168,64,.2);
+  border-radius: 6px; padding: 12px 14px; line-height: 1.7; color: rgba(200,168,64,.9);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--nfl-border);
+  color: var(--nfl-muted);
+  font-size: 12px;
+  margin-top: 40px;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  #rivalry .broadcast-grid { grid-template-columns: 1fr !important; }
+  #rivalry .stat-mini-grid { grid-template-columns: 1fr !important; }
+  .div-grid { grid-template-columns: 1fr 1fr; }
+  .score-grid { grid-template-columns: 1fr 1fr; }
+  .flow-cards { grid-template-columns: 1fr; }
+  .card-types { grid-template-columns: 1fr; }
+  .pos-grid { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: 40px; }
+}
+@media (max-width: 480px) {
+  .div-grid { grid-template-columns: 1fr; }
+  .season-grid { grid-template-columns: 1fr 1fr; }
+  .pos-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">NFL<span>指南</span></div>
+    <nav class="nav-tabs" id="mainNav">
+      <button class="active" onclick="showSection('teams',this)">球隊分組</button>
+      <button onclick="showSection('season',this)">賽季制度</button>
+      <button onclick="showSection('champs',this)">近年冠軍</button>
+      <button onclick="showSection('qbs',this)">各隊 QB</button>
+      <button onclick="showSection('positions',this)">陣容位置</button>
+      <button onclick="showSection('scoring',this)">得分規則</button>
+      <button onclick="showSection('stars',this)">進攻球星</button>
+      <button onclick="showSection('rivalry',this)">熱門對戰</button>
+      <button onclick="showSection('cards',this)">球員卡文化</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-title">NFL <span>入門</span>完整指南</div>
+  <div class="hero-sub">National Football League — 美式足球聯盟</div>
+  <div class="hero-badges">
+    <span class="hero-badge">32 支球隊</span>
+    <span class="hero-badge">2025 賽季最新</span>
+    <span class="hero-badge">中英對照</span>
+    <span class="hero-badge">新手友善</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ========= 球隊分組 ========= -->
+<div id="teams" class="section active">
+  <div class="section-title">聯盟<span>分組</span></div>
+  <div class="section-desc">NFL 共 32 隊，分 AFC（美式聯盟）與 NFC（國家聯盟），各有東、北、南、西四個分區，每區 4 隊。</div>
+
+  <div class="conf-block">
+    <div class="conf-label conf-afc">AFC — 美式足球聯盟 (American Football Conference)</div>
+    <div class="div-grid">
+      <div class="div-card div-afc-east">
+        <div class="div-card-header">AFC 東區 (East)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#00338D"></span><div><div class="team-zh">🦬 水牛城比爾</div><div class="team-en">Buffalo Bills</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#008E97"></span><div><div class="team-zh">🐬 邁阿密海豚</div><div class="team-en">Miami Dolphins</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#125740"></span><div><div class="team-zh">✈️ 紐約噴射機</div><div class="team-en">New York Jets</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#002244"></span><div><div class="team-zh">🧦 新英格蘭愛國者</div><div class="team-en">New England Patriots</div></div></div>
+        </div>
+      </div>
+      <div class="div-card div-afc-north">
+        <div class="div-card-header">AFC 北區 (North)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#241773"></span><div><div class="team-zh">🦅 巴爾的摩烏鴉</div><div class="team-en">Baltimore Ravens</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#FB4F14"></span><div><div class="team-zh">🐯 辛辛那提孟加拉虎</div><div class="team-en">Cincinnati Bengals</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#FF3C00"></span><div><div class="team-zh">🐶 克里夫蘭布朗</div><div class="team-en">Cleveland Browns</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#FFB612"></span><div><div class="team-zh">⚒️ 匹茲堡鋼人</div><div class="team-en">Pittsburgh Steelers</div></div></div>
+        </div>
+      </div>
+      <div class="div-card div-afc-south">
+        <div class="div-card-header">AFC 南區 (South)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#03202F"></span><div><div class="team-zh">🤠 休士頓德州人</div><div class="team-en">Houston Texans</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#002C5F"></span><div><div class="team-zh">🐴 印第安納波利斯小馬</div><div class="team-en">Indianapolis Colts</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#006778"></span><div><div class="team-zh">🐆 傑克遜維爾美洲豹</div><div class="team-en">Jacksonville Jaguars</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#4B92DB"></span><div><div class="team-zh">🔱 田納西泰坦</div><div class="team-en">Tennessee Titans</div></div></div>
+        </div>
+      </div>
+      <div class="div-card div-afc-west">
+        <div class="div-card-header">AFC 西區 (West)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#E31837"></span><div><div class="team-zh">👑 堪薩斯城酋長</div><div class="team-en">Kansas City Chiefs</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#FB4F14"></span><div><div class="team-zh">🐎 丹佛野馬</div><div class="team-en">Denver Broncos</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#0080C6"></span><div><div class="team-zh">⚡ 洛杉磯閃電</div><div class="team-en">Los Angeles Chargers</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#000000"></span><div><div class="team-zh">☠️ 拉斯維加斯突擊者</div><div class="team-en">Las Vegas Raiders</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="conf-block">
+    <div class="conf-label conf-nfc">NFC — 國家足球聯盟 (National Football Conference)</div>
+    <div class="div-grid">
+      <div class="div-card div-nfc-east">
+        <div class="div-card-header">NFC 東區 (East)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#004C54"></span><div><div class="team-zh">🦅 費城老鷹</div><div class="team-en">Philadelphia Eagles</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#003594"></span><div><div class="team-zh">⭐ 達拉斯牛仔</div><div class="team-en">Dallas Cowboys</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#0B2265"></span><div><div class="team-zh">🗽 紐約巨人</div><div class="team-en">New York Giants</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#5A1414"></span><div><div class="team-zh">🎖️ 華盛頓指揮官</div><div class="team-en">Washington Commanders</div></div></div>
+        </div>
+      </div>
+      <div class="div-card div-nfc-north">
+        <div class="div-card-header">NFC 北區 (North)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#0076B6"></span><div><div class="team-zh">🦁 底特律獅子</div><div class="team-en">Detroit Lions</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#4F2683"></span><div><div class="team-zh">🏹 明尼蘇達維京人</div><div class="team-en">Minnesota Vikings</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#203731"></span><div><div class="team-zh">🧀 綠灣包裝工</div><div class="team-en">Green Bay Packers</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#0B162A"></span><div><div class="team-zh">🐻 芝加哥熊</div><div class="team-en">Chicago Bears</div></div></div>
+        </div>
+      </div>
+      <div class="div-card div-nfc-south">
+        <div class="div-card-header">NFC 南區 (South)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#D50A0A"></span><div><div class="team-zh">🏴‍☠️ 坦帕灣海盜</div><div class="team-en">Tampa Bay Buccaneers</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#A71930"></span><div><div class="team-zh">🦅 亞特蘭大獵鷹</div><div class="team-en">Atlanta Falcons</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#0085CA"></span><div><div class="team-zh">🐈 卡羅來納黑豹</div><div class="team-en">Carolina Panthers</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#D3BC8D"></span><div><div class="team-zh">⚜️ 紐奧良聖徒</div><div class="team-en">New Orleans Saints</div></div></div>
+        </div>
+      </div>
+      <div class="div-card div-nfc-west">
+        <div class="div-card-header">NFC 西區 (West)</div>
+        <div class="div-card-body">
+          <div class="team-item"><span class="team-dot" style="background:#002244"></span><div><div class="team-zh">🦅 西雅圖海鷹</div><div class="team-en">Seattle Seahawks</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#003594"></span><div><div class="team-zh">🐏 洛杉磯公羊</div><div class="team-en">Los Angeles Rams</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#AA0000"></span><div><div class="team-zh">🏅 舊金山 49 人</div><div class="team-en">San Francisco 49ers</div></div></div>
+          <div class="team-item"><span class="team-dot" style="background:#97233F"></span><div><div class="team-zh">🌵 亞利桑那紅雀</div><div class="team-en">Arizona Cardinals</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= 賽季制度 ========= -->
+<div id="season" class="section">
+  <div class="section-title">賽季<span>制度</span></div>
+  <div class="section-desc">從季前賽到超級盃，了解 NFL 賽季的完整流程結構。</div>
+
+  <div class="season-grid">
+    <div class="stat-card"><div class="stat-num">32</div><div class="stat-lbl">支球隊</div></div>
+    <div class="stat-card"><div class="stat-num">17</div><div class="stat-lbl">場常規賽（每隊）</div></div>
+    <div class="stat-card"><div class="stat-num">14</div><div class="stat-lbl">隊進入季後賽</div></div>
+  </div>
+
+  <div class="flow-cards">
+    <div class="flow-card">
+      <h3>🌱 季前賽（Preseason）</h3>
+      <p>約 8 月進行，共 3 場練習性比賽，成績不計入正式記錄。主要讓菜鳥與邊緣球員爭取上場機會，教練決定最終 53 人名單。</p>
+    </div>
+    <div class="flow-card">
+      <h3>🏈 常規賽（Regular Season）</h3>
+      <p>9 月初至 1 月初，每支球隊打 17 場。每週日為主要比賽日（週一、週四也有比賽）。各分區前幾名可晉級季後賽。</p>
+    </div>
+    <div class="flow-card">
+      <h3>⚡ 季後賽（Playoffs）</h3>
+      <p>共 14 支球隊（AFC 7 + NFC 7），採單敗淘汰制，共四輪：外卡賽 → 分區賽 → 聯盟冠軍賽 → 超級盃。</p>
+    </div>
+    <div class="flow-card">
+      <h3>🏆 超級盃（Super Bowl）</h3>
+      <p>AFC 冠軍 vs NFC 冠軍，於中立場地舉行，通常在 2 月第一個週日。是全美年度收視率最高的體育賽事，中場表演同樣備受矚目。</p>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;padding:14px 18px;background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+    💡 <strong style="color:var(--nfl-text)">比賽時間：</strong>每場 60 分鐘（分 4 節，各 15 分鐘）。常規賽平局進 10 分鐘延長賽（Overtime）；季後賽則持續打到分出勝負為止。
+  </div>
+</div>
+
+<!-- ========= 近年冠軍 ========= -->
+<div id="champs" class="section">
+  <div class="section-title">近年<span>冠軍</span></div>
+  <div class="section-desc">最近六屆超級盃結果，堪薩斯城酋長五年三冠是本時代最強王朝。</div>
+
+  <table class="champ-table">
+    <thead>
+      <tr>
+        <th>賽季年份</th><th>超級盃</th><th>冠軍</th><th>敗者</th><th>比分</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="latest">
+        <td>2025 賽季</td><td>LX</td>
+        <td class="champ-crown">🏆 西雅圖海鷹</td>
+        <td>新英格蘭愛國者</td><td>29–13</td>
+      </tr>
+      <tr>
+        <td>2024 賽季</td><td>LIX</td>
+        <td class="champ-crown">🏆 費城老鷹</td>
+        <td>堪薩斯城酋長</td><td>40–22</td>
+      </tr>
+      <tr>
+        <td>2023 賽季</td><td>LVIII</td>
+        <td class="champ-crown">🏆 堪薩斯城酋長</td>
+        <td>舊金山 49 人</td><td>25–22 (OT)</td>
+      </tr>
+      <tr>
+        <td>2022 賽季</td><td>LVII</td>
+        <td class="champ-crown">🏆 堪薩斯城酋長</td>
+        <td>費城老鷹</td><td>38–35</td>
+      </tr>
+      <tr>
+        <td>2021 賽季</td><td>LVI</td>
+        <td class="champ-crown">🏆 洛杉磯公羊</td>
+        <td>辛辛那提孟加拉虎</td><td>23–20</td>
+      </tr>
+      <tr>
+        <td>2020 賽季</td><td>LV</td>
+        <td class="champ-crown">🏆 坦帕灣海盜</td>
+        <td>堪薩斯城酋長</td><td>31–9</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="champ-banner">
+    🦅 2025 賽季超級盃 LX MVP — Kenneth Walker III（西雅圖海鷹 RB）27 次跑陣 135 碼，是近 28 年來首位以跑鋒身份奪得超級盃 MVP 的球員，率隊 29–13 擊敗新英格蘭愛國者。
+  </div>
+</div>
+
+<!-- ========= 陣容與位置 ========= -->
+<div id="positions" class="section">
+  <div class="section-title">陣容與<span>位置</span></div>
+  <div class="section-desc">每隊上場 11 人。點選下方頁籤切換不同陣型與位置說明。</div>
+
+  <div class="formation-tabs">
+    <button class="active" onclick="showFormation('shotgun',this)">Shotgun 散彈槍陣型</button>
+    <button onclick="showFormation('proset',this)">Pro Set 傳統陣型</button>
+    <button onclick="showFormation('defense',this)">4-3 防守陣型</button>
+    <button onclick="showFormation('explain',this)">位置說明</button>
+  </div>
+
+  <!-- Shotgun -->
+  <div id="shotgun" class="fview active">
+  <svg viewBox="0 0 680 430">
+    <rect width="680" height="430" fill="#2a5e2a" rx="10"/>
+    <rect x="0" y="0" width="680" height="40" fill="#1e4e1e" rx="4"/>
+    <text x="340" y="26" fill="#5a9a5a" font-size="11" text-anchor="middle" font-family="sans-serif">← 對方端區 (End Zone) →</text>
+    <line x1="0" y1="215" x2="680" y2="215" stroke="#4a8a4a" stroke-width="1.5" stroke-dasharray="8,5"/>
+    <text x="22" y="210" fill="#6aaa6a" font-size="9" font-family="sans-serif">LOS 攻防線</text>
+    <line x1="0" y1="55" x2="680" y2="55" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="90" x2="680" y2="90" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="130" x2="680" y2="130" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="170" x2="680" y2="170" stroke="#3a7a3a" stroke-width="0.5"/>
+    <!-- WR X 左翼 -->
+    <circle cx="88" cy="215" r="18" fill="#1a7040" stroke="#fff" stroke-width="1.5"/>
+    <text x="88" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">WR</text>
+    <text x="88" y="240" fill="#aef0ae" font-size="8" text-anchor="middle" font-family="sans-serif">X 左翼</text>
+    <!-- Slot WR -->
+    <circle cx="172" cy="218" r="16" fill="#1a7040" stroke="#aef0ae" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="172" y="221" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">Slot</text>
+    <text x="172" y="242" fill="#aef0ae" font-size="7" text-anchor="middle" font-family="sans-serif">內側接球</text>
+    <!-- OL: LT -->
+    <circle cx="218" cy="215" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="218" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LT</text>
+    <text x="218" y="240" fill="#fff" font-size="7" text-anchor="middle" font-family="sans-serif" opacity="0.7">左截鋒</text>
+    <!-- LG -->
+    <circle cx="272" cy="215" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="272" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LG</text>
+    <text x="272" y="240" fill="#fff" font-size="7" text-anchor="middle" font-family="sans-serif" opacity="0.7">左護衛</text>
+    <!-- C -->
+    <circle cx="340" cy="215" r="20" fill="#B84010" stroke="#FFD700" stroke-width="2"/>
+    <text x="340" y="218" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">C</text>
+    <text x="340" y="243" fill="#FFD700" font-size="8" text-anchor="middle" font-family="sans-serif">中鋒</text>
+    <!-- RG -->
+    <circle cx="408" cy="215" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="408" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">RG</text>
+    <text x="408" y="240" fill="#fff" font-size="7" text-anchor="middle" font-family="sans-serif" opacity="0.7">右護衛</text>
+    <!-- RT -->
+    <circle cx="462" cy="215" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="462" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">RT</text>
+    <text x="462" y="240" fill="#fff" font-size="7" text-anchor="middle" font-family="sans-serif" opacity="0.7">右截鋒</text>
+    <!-- TE -->
+    <circle cx="512" cy="215" r="18" fill="#6030A0" stroke="#fff" stroke-width="1.5"/>
+    <text x="512" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">TE</text>
+    <text x="512" y="240" fill="#dda0ff" font-size="7" text-anchor="middle" font-family="sans-serif">緊端鋒</text>
+    <!-- WR Z 右翼 -->
+    <circle cx="594" cy="215" r="18" fill="#1a7040" stroke="#fff" stroke-width="1.5"/>
+    <text x="594" y="218" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">WR</text>
+    <text x="594" y="240" fill="#aef0ae" font-size="8" text-anchor="middle" font-family="sans-serif">Z 右翼</text>
+    <!-- QB (Shotgun - 後退5碼) -->
+    <circle cx="340" cy="308" r="22" fill="#A06010" stroke="#FFD700" stroke-width="2.5"/>
+    <text x="340" y="311" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">QB</text>
+    <text x="340" y="337" fill="#FFD700" font-size="9" text-anchor="middle" font-family="sans-serif">四分衛（後退 5 碼）</text>
+    <!-- RB -->
+    <circle cx="422" cy="302" r="18" fill="#1050A0" stroke="#fff" stroke-width="1.5"/>
+    <text x="422" y="305" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">RB</text>
+    <text x="422" y="327" fill="#8ab0f8" font-size="7" text-anchor="middle" font-family="sans-serif">跑鋒</text>
+    <!-- snap line -->
+    <line x1="340" y1="235" x2="340" y2="286" stroke="#FFD700" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+    <!-- WR route arrows -->
+    <path d="M88,197 L88,155 L140,105" stroke="#50e050" stroke-width="1" fill="none" stroke-dasharray="4,3" opacity="0.45"/>
+    <path d="M594,197 L594,150 L542,100" stroke="#50e050" stroke-width="1" fill="none" stroke-dasharray="4,3" opacity="0.45"/>
+    <path d="M172,202 L172,148 L220,105" stroke="#50e050" stroke-width="1" fill="none" stroke-dasharray="4,3" opacity="0.45"/>
+    <!-- Legend -->
+    <rect x="8" y="358" width="320" height="64" fill="rgba(0,0,0,0.35)" rx="6"/>
+    <circle cx="28" cy="373" r="7" fill="#C85020"/>
+    <text x="40" y="377" fill="#fff" font-size="8" font-family="sans-serif">進攻鋒線 OL（LT/LG/C/RG/RT）</text>
+    <circle cx="28" cy="393" r="7" fill="#1a7040"/>
+    <text x="40" y="397" fill="#fff" font-size="8" font-family="sans-serif">外接手 WR（X/Z 兩翼，Slot 內側）</text>
+    <circle cx="190" cy="373" r="7" fill="#A06010" stroke="#FFD700" stroke-width="1.5"/>
+    <text x="202" y="377" fill="#FFD700" font-size="8" font-family="sans-serif">QB 四分衛</text>
+    <circle cx="190" cy="393" r="7" fill="#6030A0"/>
+    <text x="202" y="397" fill="#dda0ff" font-size="8" font-family="sans-serif">TE 緊端鋒</text>
+    <circle cx="280" cy="373" r="7" fill="#1050A0"/>
+    <text x="292" y="377" fill="#8ab0f8" font-size="8" font-family="sans-serif">RB 跑鋒</text>
+    <text x="340" y="418" fill="#8aba8a" font-size="9" text-anchor="middle" font-family="sans-serif">Shotgun：QB 後退接長傳中鋒，是現代 NFL 最常見陣型</text>
+  </svg>
+  </div>
+
+  <!-- Pro Set -->
+  <div id="proset" class="fview">
+  <svg viewBox="0 0 680 380">
+    <rect width="680" height="380" fill="#2a5e2a" rx="10"/>
+    <rect x="0" y="0" width="680" height="40" fill="#1e4e1e" rx="4"/>
+    <text x="340" y="26" fill="#5a9a5a" font-size="11" text-anchor="middle" font-family="sans-serif">← 對方端區 →</text>
+    <line x1="0" y1="190" x2="680" y2="190" stroke="#4a8a4a" stroke-width="1.5" stroke-dasharray="8,5"/>
+    <text x="22" y="185" fill="#6aaa6a" font-size="9" font-family="sans-serif">LOS 攻防線</text>
+    <line x1="0" y1="55" x2="680" y2="55" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="95" x2="680" y2="95" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="140" x2="680" y2="140" stroke="#3a7a3a" stroke-width="0.5"/>
+    <!-- OL -->
+    <circle cx="218" cy="190" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="218" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LT</text>
+    <circle cx="272" cy="190" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="272" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LG</text>
+    <circle cx="340" cy="190" r="20" fill="#B84010" stroke="#FFD700" stroke-width="2"/>
+    <text x="340" y="193" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">C</text>
+    <circle cx="408" cy="190" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="408" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">RG</text>
+    <circle cx="462" cy="190" r="18" fill="#C85020" stroke="#fff" stroke-width="1.5"/>
+    <text x="462" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">RT</text>
+    <!-- TE -->
+    <circle cx="512" cy="190" r="18" fill="#6030A0" stroke="#fff" stroke-width="1.5"/>
+    <text x="512" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">TE</text>
+    <!-- WR x2 -->
+    <circle cx="88" cy="190" r="18" fill="#1a7040" stroke="#fff" stroke-width="1.5"/>
+    <text x="88" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">WR</text>
+    <circle cx="594" cy="190" r="18" fill="#1a7040" stroke="#fff" stroke-width="1.5"/>
+    <text x="594" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">WR</text>
+    <!-- QB Under Center -->
+    <circle cx="340" cy="230" r="22" fill="#A06010" stroke="#FFD700" stroke-width="2.5"/>
+    <text x="340" y="233" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">QB</text>
+    <text x="340" y="258" fill="#FFD700" font-size="8" text-anchor="middle" font-family="sans-serif">Under Center（緊貼中鋒）</text>
+    <!-- HB + FB 並排 -->
+    <circle cx="295" cy="282" r="18" fill="#1050A0" stroke="#fff" stroke-width="1.5"/>
+    <text x="295" y="285" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">HB</text>
+    <text x="295" y="306" fill="#8ab0f8" font-size="7" text-anchor="middle" font-family="sans-serif">半跑鋒</text>
+    <circle cx="385" cy="282" r="18" fill="#1050A0" stroke="#8ab0f8" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="385" y="285" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">FB</text>
+    <text x="385" y="306" fill="#8ab0f8" font-size="7" text-anchor="middle" font-family="sans-serif">全跑鋒</text>
+    <text x="340" y="368" fill="#8aba8a" font-size="9" text-anchor="middle" font-family="sans-serif">Pro Set：QB 緊貼中鋒手交棒，搭配 HB（主力跑鋒）+ FB（阻擋/短距達陣）</text>
+  </svg>
+  </div>
+
+  <!-- 4-3 Defense -->
+  <div id="defense" class="fview">
+  <svg viewBox="0 0 680 380">
+    <rect width="680" height="380" fill="#1e3e1e" rx="10"/>
+    <rect x="0" y="340" width="680" height="40" fill="#152e15" rx="4"/>
+    <text x="340" y="364" fill="#5a9a5a" font-size="11" text-anchor="middle" font-family="sans-serif">← 防守方端區 →</text>
+    <line x1="0" y1="190" x2="680" y2="190" stroke="#4a8a4a" stroke-width="1.5" stroke-dasharray="8,5"/>
+    <text x="22" y="185" fill="#6aaa6a" font-size="9" font-family="sans-serif">LOS 攻防線</text>
+    <line x1="0" y1="240" x2="680" y2="240" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="285" x2="680" y2="285" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="155" x2="680" y2="155" stroke="#3a7a3a" stroke-width="0.5"/>
+    <line x1="0" y1="110" x2="680" y2="110" stroke="#3a7a3a" stroke-width="0.5"/>
+    <!-- DL 4人 -->
+    <circle cx="190" cy="190" r="18" fill="#8B0000" stroke="#fff" stroke-width="1.5"/>
+    <text x="190" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">DE</text>
+    <text x="190" y="214" fill="#f08080" font-size="7" text-anchor="middle" font-family="sans-serif">防守端鋒</text>
+    <circle cx="280" cy="190" r="18" fill="#8B0000" stroke="#fff" stroke-width="1.5"/>
+    <text x="280" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">DT</text>
+    <text x="280" y="214" fill="#f08080" font-size="7" text-anchor="middle" font-family="sans-serif">防守截鋒</text>
+    <circle cx="400" cy="190" r="18" fill="#8B0000" stroke="#fff" stroke-width="1.5"/>
+    <text x="400" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">DT</text>
+    <text x="400" y="214" fill="#f08080" font-size="7" text-anchor="middle" font-family="sans-serif">防守截鋒</text>
+    <circle cx="490" cy="190" r="18" fill="#8B0000" stroke="#fff" stroke-width="1.5"/>
+    <text x="490" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">DE</text>
+    <text x="490" y="214" fill="#f08080" font-size="7" text-anchor="middle" font-family="sans-serif">防守端鋒</text>
+    <!-- LB 3人 -->
+    <circle cx="240" cy="248" r="18" fill="#5A0080" stroke="#fff" stroke-width="1.5"/>
+    <text x="240" y="251" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LOLB</text>
+    <text x="240" y="272" fill="#dda0ff" font-size="7" text-anchor="middle" font-family="sans-serif">外線衛</text>
+    <circle cx="340" cy="253" r="20" fill="#5A0080" stroke="#dda0ff" stroke-width="2"/>
+    <text x="340" y="256" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">MLB</text>
+    <text x="340" y="278" fill="#dda0ff" font-size="7" text-anchor="middle" font-family="sans-serif">中間線衛</text>
+    <circle cx="440" cy="248" r="18" fill="#5A0080" stroke="#fff" stroke-width="1.5"/>
+    <text x="440" y="251" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">ROLB</text>
+    <text x="440" y="272" fill="#dda0ff" font-size="7" text-anchor="middle" font-family="sans-serif">外線衛</text>
+    <!-- CB 2人 -->
+    <circle cx="90" cy="190" r="17" fill="#1a3a8a" stroke="#aaccff" stroke-width="1.5"/>
+    <text x="90" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">CB</text>
+    <text x="90" y="214" fill="#aaccff" font-size="7" text-anchor="middle" font-family="sans-serif">角衛</text>
+    <circle cx="590" cy="190" r="17" fill="#1a3a8a" stroke="#aaccff" stroke-width="1.5"/>
+    <text x="590" y="193" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">CB</text>
+    <text x="590" y="214" fill="#aaccff" font-size="7" text-anchor="middle" font-family="sans-serif">角衛</text>
+    <!-- S 2人 -->
+    <circle cx="258" cy="308" r="18" fill="#005580" stroke="#aaddff" stroke-width="1.5"/>
+    <text x="258" y="311" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">SS</text>
+    <text x="258" y="331" fill="#aaddff" font-size="7" text-anchor="middle" font-family="sans-serif">強側安全衛</text>
+    <circle cx="422" cy="308" r="18" fill="#005580" stroke="#aaddff" stroke-width="1.5"/>
+    <text x="422" y="311" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">FS</text>
+    <text x="422" y="331" fill="#aaddff" font-size="7" text-anchor="middle" font-family="sans-serif">自由安全衛</text>
+    <!-- 層次標示 -->
+    <text x="650" y="195" fill="#8aaa8a" font-size="8" text-anchor="end" font-family="sans-serif">第一層 DL</text>
+    <text x="650" y="253" fill="#8aaa8a" font-size="8" text-anchor="end" font-family="sans-serif">第二層 LB</text>
+    <text x="650" y="312" fill="#8aaa8a" font-size="8" text-anchor="end" font-family="sans-serif">第三層 DB</text>
+    <text x="340" y="160" fill="#8aba8a" font-size="10" text-anchor="middle" font-family="sans-serif" opacity="0.7">↑ 進攻方來向</text>
+  </svg>
+  </div>
+
+  <!-- 位置說明 -->
+  <div id="explain" class="fview">
+  <div class="pos-grid">
+    <div class="pos-card" style="border-left:3px solid #A06010">
+      <div class="pos-abbr" style="color:#c8a840">QB — 四分衛</div>
+      <div class="pos-name">Quarterback</div>
+      <div class="pos-desc">球隊進攻核心，每回合開始時接中鋒傳球，決定傳球或交棒。是場上最重要也最受關注的位置。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #C85020">
+      <div class="pos-abbr" style="color:#e08050">OL — 進攻鋒線</div>
+      <div class="pos-name">LT / LG / C / RG / RT</div>
+      <div class="pos-desc">5 人組成的人牆保護 QB。中鋒(C)負責開球；護衛(Guard)和截鋒(Tackle)阻擋防守球員衝撞。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #1a7040">
+      <div class="pos-abbr" style="color:#60c880">WR — 外接手</div>
+      <div class="pos-name">X（左翼）/ Z（右翼）/ Slot（內側）</div>
+      <div class="pos-desc">跑路線後接 QB 傳球。X 和 Z 站兩翼；Slot 內側接球手夾在鋒線與翼側之間，更難被防守。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #1050A0">
+      <div class="pos-abbr" style="color:#6090e0">RB — 跑鋒</div>
+      <div class="pos-name">HB（半跑鋒）/ FB（全跑鋒）</div>
+      <div class="pos-desc">接 QB 手球或短傳後持球推進。HB 是主力跑鋒；FB 通常作為阻擋者或短距達陣利器。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #6030A0">
+      <div class="pos-abbr" style="color:#b080e0">TE — 緊端鋒</div>
+      <div class="pos-name">Tight End</div>
+      <div class="pos-desc">站鋒線外側，兼具阻擋和接球功能的多用途球員，既能幫助跑動又能成為傳球目標。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #8B0000">
+      <div class="pos-abbr" style="color:#e06060">DL — 防守鋒線</div>
+      <div class="pos-name">DE（端鋒）/ DT（截鋒）</div>
+      <div class="pos-desc">站在攻防線對面，目標是突破進攻鋒線逼近QB（Sack）或阻止跑鋒。DE 守外側，DT 守中路。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #5A0080">
+      <div class="pos-abbr" style="color:#c080e0">LB — 線衛</div>
+      <div class="pos-name">MLB / LOLB / ROLB</div>
+      <div class="pos-desc">防守第二層，阻止跑動推進、封鎖短傳、或協助壓QB。MLB 是防守戰術核心。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #1a3a8a">
+      <div class="pos-abbr" style="color:#6090d0">CB — 角衛</div>
+      <div class="pos-name">Cornerback</div>
+      <div class="pos-desc">緊貼對方 WR 的防守球員，負責貼身防守或攔截傳球。通常是防守球員中速度最快的。</div>
+    </div>
+    <div class="pos-card" style="border-left:3px solid #005580">
+      <div class="pos-abbr" style="color:#60a8d0">S — 安全衛</div>
+      <div class="pos-name">SS（強側）/ FS（自由）</div>
+      <div class="pos-desc">防守最後防線。FS 巡邏後場防長傳；SS 靠近線衛側，輔助防守跑動和短傳。</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ========= 得分規則 ========= -->
+<div id="scoring" class="section">
+  <div class="section-title">得分與<span>規則</span></div>
+  <div class="section-desc">每場比賽 60 分鐘，分 4 節各 15 分鐘。目標是把球帶進對方端區或踢進球門。</div>
+
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-pts">6</div>
+      <div class="score-lbl">達陣 Touchdown</div>
+      <div class="score-desc">將球帶入或傳入對方端區，是得分最多的方式</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts" style="font-size:36px">+1/2</div>
+      <div class="score-lbl">達陣後轉換</div>
+      <div class="score-desc">達陣後可踢球門得 1 分，或再次達陣得 2 分（Two-Point Conversion）</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts">3</div>
+      <div class="score-lbl">射門 Field Goal</div>
+      <div class="score-desc">踢球穿過對方球門柱（門柱中間），距離越遠越難</div>
+    </div>
+    <div class="score-card">
+      <div class="score-pts">2</div>
+      <div class="score-lbl">安全 Safety</div>
+      <div class="score-desc">逼迫對方持球球員在自家端區被擒殺，同時取得球權</div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <h3>📏 核心進攻規則：四次進攻（4 Downs）</h3>
+    <p>進攻方每回合有 <strong>4 次進攻機會（Down）</strong>，必須在 4 次內推進至少 <strong>10 碼（約 9 公尺）</strong>，成功即重新獲得 4 次機會（First Down）。若 4 次都失敗則由對方接管球權。<br><br>
+    第 4 次進攻（4th Down）通常有三個選擇：①繼續衝鋒（風險高），②踢 Field Goal（在射程內），③踢 Punt 遠距球還給對方（最常見）。</p>
+  </div>
+</div>
+
+<!-- ========= 各隊 QB ========= -->
+<div id="qbs" class="section">
+  <div class="section-title">各隊<span>先發 QB</span></div>
+  <div class="section-desc">2025 賽季 32 隊先發四分衛完整列表，附星級評等（最高 ★★★★★，半顆星以 ½ 表示）。金底色為聯盟頂級菁英，綠底為新生代，粉底為傳奇老將。</div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center">
+    <span style="font-size:12px;color:var(--nfl-muted)">圖例：</span>
+    <span style="font-size:12px;color:var(--nfl-gold)">★★★★★ = 現役最強</span>
+    <span style="font-size:12px;color:var(--nfl-muted)">·</span>
+    <span style="font-size:12px;color:var(--nfl-muted)">½ = 半顆星</span>
+    <span style="font-size:12px;color:var(--nfl-muted)">·</span>
+    <span style="font-size:12px;color:var(--nfl-muted)">★ = 最低 1 星</span>
+  </div>
+
+  <table class="player-table" id="qb-full-table">
+    <thead>
+      <tr>
+        <th style="width:18%">球員</th>
+        <th style="width:18%">球隊</th>
+        <th style="width:10%">入聯</th>
+        <th>特色</th>
+        <th style="width:14%;text-align:center">星級</th>
+        <th style="width:10%">標籤</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ── AFC 東區 ── -->
+      <tr><td colspan="6" style="background:rgba(26,80,153,.2);color:#8abcf8;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">AFC 東區</td></tr>
+      <tr class="elite">
+        <td><strong>Josh Allen</strong></td><td>水牛城比爾</td><td>2018</td>
+        <td>跑傳雙威脅，帶隊分區制霸多年，季後賽表現頂尖</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★½</td>
+        <td><span class="tag tag-elite">菁英</span></td>
+      </tr>
+      <tr>
+        <td>Tua Tagovailoa</td><td>邁阿密海豚</td><td>2020</td>
+        <td>精準傳球者，健康時效率極高，傷病問題是最大隱憂</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★½</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td><strong>Drake Maye</strong></td><td>新英格蘭愛國者</td><td>2024</td>
+        <td>2025賽季 QBR 聯盟第一，新人王級別的突破性表現</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr>
+        <td>Justin Fields</td><td>紐約噴射機</td><td>2021</td>
+        <td>跑動能力出色，傳球穩定性仍有待提升，賽季中途被換下</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★½</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+
+      <!-- ── AFC 北區 ── -->
+      <tr><td colspan="6" style="background:rgba(40,120,200,.2);color:#8ac8ff;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">AFC 北區</td></tr>
+      <tr class="elite">
+        <td><strong>Lamar Jackson</strong></td><td>巴爾的摩烏鴉</td><td>2018</td>
+        <td>兩屆 MVP，史上最強跑傳 QB，進攻端近乎無解</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★★</td>
+        <td><span class="tag tag-elite">菁英</span></td>
+      </tr>
+      <tr class="elite">
+        <td><strong>Joe Burrow</strong></td><td>辛辛那提孟加拉虎</td><td>2020</td>
+        <td>聯盟最精準傳球者之一，冷靜指揮，傷病是唯一疑慮</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★½</td>
+        <td><span class="tag tag-elite">菁英</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td>Dillon Gabriel</td><td>克里夫蘭布朗</td><td>2025</td>
+        <td>2025選秀三輪秀，FBS史上最多達陣數，重建期QB</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr class="legend">
+        <td><strong>Aaron Rodgers</strong></td><td>匹茲堡鋼人</td><td>2005</td>
+        <td>4屆MVP，NFL史上生涯傳球命中率第一（102.2），傳奇老將</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★</td>
+        <td><span class="tag tag-legend">傳奇</span></td>
+      </tr>
+
+      <!-- ── AFC 南區 ── -->
+      <tr><td colspan="6" style="background:rgba(14,102,72,.2);color:#7adbb8;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">AFC 南區</td></tr>
+      <tr>
+        <td>C.J. Stroud</td><td>休士頓德州人</td><td>2023</td>
+        <td>2023最佳新人出身，穩定的中等水準先發</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr>
+        <td>Daniel Jones</td><td>印第安納波利斯小馬</td><td>2019</td>
+        <td>賽季前期表現穩定，後段因傷缺陣，2026合約成疑</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr>
+        <td>Trevor Lawrence</td><td>傑克遜維爾美洲豹</td><td>2021</td>
+        <td>2021選秀狀元，天賦出眾但球隊戰力拖累，仍在等突破</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td><strong>Cam Ward</strong></td><td>田納西泰坦</td><td>2025</td>
+        <td>2025選秀狀元，Netflix《Quarterback》S3主角，潛力巨大</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+
+      <!-- ── AFC 西區 ── -->
+      <tr><td colspan="6" style="background:rgba(74,136,32,.2);color:#a0d860;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">AFC 西區</td></tr>
+      <tr class="elite">
+        <td><strong>Patrick Mahomes</strong></td><td>堪薩斯城酋長</td><td>2017</td>
+        <td>3枚超級盃戒指，創意傳球無人能複製，聯盟最強招牌</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★★</td>
+        <td><span class="tag tag-elite">菁英</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td>Bo Nix</td><td>丹佛野馬</td><td>2024</td>
+        <td>2024選秀一輪，Sean Payton體系下穩定成長，表現超預期</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr>
+        <td>Geno Smith</td><td>拉斯維加斯突擊者</td><td>2013</td>
+        <td>老將型穩定先發，高齡仍保持一定水準</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★½</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr>
+        <td><strong>Justin Herbert</strong></td><td>洛杉磯閃電</td><td>2020</td>
+        <td>強臂型 QB，傳球效率與決策力俱佳</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+
+      <!-- ── NFC 東區 ── -->
+      <tr><td colspan="6" style="background:rgba(136,34,85,.2);color:#f0a0c8;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">NFC 東區</td></tr>
+      <tr class="elite">
+        <td><strong>Jalen Hurts</strong></td><td>費城老鷹</td><td>2020</td>
+        <td>2024賽季超級盃冠軍 QB，跑傳均衡，低調但高效</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★½</td>
+        <td><span class="tag tag-elite">菁英</span></td>
+      </tr>
+      <tr>
+        <td>Dak Prescott</td><td>達拉斯牛仔</td><td>2016</td>
+        <td>老將，壓力下表現有時不穩，球隊期望值與實力有落差</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr>
+        <td>Tommy DeVito</td><td>紐約巨人</td><td>2023</td>
+        <td>義裔美人球迷寵兒，重建期先發，實力有限</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td><strong>Jayden Daniels</strong></td><td>華盛頓指揮官</td><td>2024</td>
+        <td>2024年度最佳新人，帶隊殺入 NFC 冠軍賽，2025因傷缺陣</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+
+      <!-- ── NFC 北區 ── -->
+      <tr><td colspan="6" style="background:rgba(192,56,112,.2);color:#f8a8cc;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">NFC 北區</td></tr>
+      <tr>
+        <td><strong>Jared Goff</strong></td><td>底特律獅子</td><td>2016</td>
+        <td>準確率極高，2025賽季頂尖水準，球隊配套完整</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td>J.J. McCarthy</td><td>明尼蘇達維京人</td><td>2024</td>
+        <td>2024一輪選秀，2025賽季正式接班先發，成長中</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td>Jordan Love</td><td>綠灣包裝工</td><td>2020</td>
+        <td>接班 Rodgers，穩定成長中，2025賽季 PFF 傳球評分生涯新高</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td><strong>Caleb Williams</strong></td><td>芝加哥熊</td><td>2024</td>
+        <td>2024選秀狀元，二年級顯著成長，季後賽展現指揮才能</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+
+      <!-- ── NFC 南區 ── -->
+      <tr><td colspan="6" style="background:rgba(122,56,8,.2);color:#f0c880;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">NFC 南區</td></tr>
+      <tr>
+        <td>Baker Mayfield</td><td>坦帕灣海盜</td><td>2018</td>
+        <td>職業生涯成功逆轉，2025賽季受傷影響表現</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td>Michael Penix Jr.</td><td>亞特蘭大獵鷹</td><td>2024</td>
+        <td>2024一輪選秀，接替 Kirk Cousins 出任先發，強臂投手</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr class="rookie-row">
+        <td>Bryce Young</td><td>卡羅來納黑豹</td><td>2023</td>
+        <td>2023選秀狀元，重建期持續磨練，潛力仍被看好</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr>
+        <td>Tyler Shough</td><td>紐奧良聖徒</td><td>2021</td>
+        <td>未選秀出身老將，意外獲得先發機會，球隊處於重建</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+
+      <!-- ── NFC 西區 ── -->
+      <tr><td colspan="6" style="background:rgba(160,96,16,.2);color:#f5c860;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:6px 14px">NFC 西區</td></tr>
+      <tr>
+        <td>Sam Darnold</td><td>西雅圖海鷹</td><td>2018</td>
+        <td>2025賽季超級盃冠軍QB，老將生涯大逆轉最完美範本</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★½</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr>
+        <td><strong>Matthew Stafford</strong></td><td>洛杉磯公羊</td><td>2009</td>
+        <td>🏆 2025賽季 MVP，生涯最佳年，老將逆襲最完美範本</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★★★</td>
+        <td><span class="tag tag-vet">老將</span></td>
+      </tr>
+      <tr>
+        <td>Brock Purdy</td><td>舊金山 49 人</td><td>2022</td>
+        <td>選秀最末輪出身黑馬，穩定高效，體系與配套功不可沒</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★½</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+      <tr>
+        <td>Kyler Murray</td><td>亞利桑那紅雀</td><td>2019</td>
+        <td>天賦型 QB，2025賽季因傷缺陣，健康時仍具破壞力</td>
+        <td style="text-align:center;color:var(--nfl-gold);font-size:15px;letter-spacing:1px">★★★</td>
+        <td><span class="tag tag-young">新生代</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="qb-note" style="margin-top:16px">
+    <strong>⭐ 五星標準：</strong>★★★★★ 為現役聯盟頂尖無疑（Mahomes、Lamar Jackson、Stafford 2025 MVP）。★★★★½ 為頂尖菁英（Allen、Hurts、Burrow、Herbert）。★★★★ 為上位先發（Maye、Rodgers、Goff、Jayden Daniels）。★★★½ 為中高位先發，★★★ 為合格先發，★★ 以下為重建期或過渡型先發。<br><br>
+    <strong>🌟 2025 新生代觀察：</strong>Caleb Williams（熊）× Jayden Daniels（指揮官，2024最佳新人）× Drake Maye（愛國者，2025 QBR 第一）× Bo Nix（野馬）× J.J. McCarthy（維京人）× Michael Penix Jr.（獵鷹），加上 2025 新秀 Cam Ward（泰坦狀元）× Dillon Gabriel（布朗），這幾條成長故事線是未來 5 年 NFL 最精彩的看點。
+  </div>
+</div>
+
+
+<!-- ========= 進攻球星 ========= -->
+<div id="stars" class="section">
+  <div class="section-title">進攻<span>球星</span></div>
+  <div class="section-desc">除了 QB 以外最值得追蹤的進攻球員，也是球員卡市場的熱門對象。綠色高亮為西雅圖海鷹雙星。</div>
+
+  <div class="stars-block">
+    <div class="stars-block-title">🏃 跑鋒（RB — Running Back）</div>
+    <table class="player-table">
+      <thead><tr><th>球員</th><th>球隊</th><th>特色</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Saquon Barkley</strong></td><td>費城老鷹</td><td>2024賽季年度最佳跑鋒，超級盃冠軍核心</td></tr>
+        <tr class="hawk-row"><td>Kenneth Walker III</td><td>西雅圖海鷹</td><td>🏆 超級盃 LX MVP！27跑135碼，近28年首位RB獲此殊榮</td></tr>
+        <tr><td>Derrick Henry</td><td>巴爾的摩烏鴉</td><td>高壯型破壞力跑鋒，Pro Bowl 常客</td></tr>
+        <tr><td>Bijan Robinson</td><td>亞特蘭大獵鷹</td><td>新生代最強跑鋒之一，天賦爆表</td></tr>
+        <tr><td>Jahmyr Gibbs</td><td>底特律獅子</td><td>速度與靈活性兼備的多功能跑鋒</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stars-block">
+    <div class="stars-block-title">🙌 外接手（WR — Wide Receiver）</div>
+    <table class="player-table">
+      <thead><tr><th>球員</th><th>球隊</th><th>特色</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ja'Marr Chase</strong></td><td>辛辛那提孟加拉虎</td><td>2024賽季 WR 第一，與 Burrow 天作之合</td></tr>
+        <tr class="hawk-row"><td>Jaxon Smith-Njigba (JSN)</td><td>西雅圖海鷹</td><td>2025賽季年度最佳進攻球員！聯盟接球碼數第一（1,793碼），路線跑動技術頂尖</td></tr>
+        <tr><td>Justin Jefferson</td><td>明尼蘇達維京人</td><td>接球技術聯盟頂尖，年年 Pro Bowl</td></tr>
+        <tr><td>CeeDee Lamb</td><td>達拉斯牛仔</td><td>全能型外接手，現聯盟最搶手</td></tr>
+        <tr><td>Nico Collins</td><td>休士頓德州人</td><td>身材高大強壯，近年快速崛起</td></tr>
+        <tr><td>Puka Nacua</td><td>洛杉磯公羊</td><td>新生代黑馬，接球效率驚人</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stars-block">
+    <div class="stars-block-title">🎯 緊端鋒（TE — Tight End）</div>
+    <table class="player-table">
+      <thead><tr><th>球員</th><th>球隊</th><th>特色</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Travis Kelce</strong></td><td>堪薩斯城酋長</td><td>史上最強 TE，與 Mahomes 最強搭檔組合</td></tr>
+        <tr><td>Brock Bowers</td><td>拉斯維加斯突擊者</td><td>新生代 TE 天才，菜鳥年即破紀錄</td></tr>
+        <tr><td>Sam LaPorta</td><td>底特律獅子</td><td>年輕有活力的進攻核心</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========= 球員卡文化 ========= -->
+<div id="cards" class="section">
+  <div class="section-title">球員卡<span>文化</span></div>
+  <div class="section-desc">NFL 球員卡是北美最熱門的體育收藏品之一，從入門到數萬美元都有。</div>
+
+  <div class="card-types">
+    <div class="card-type-item">
+      <div class="card-type-tier tier-entry">入門款</div>
+      <h3>Prizm 基礎版（Base + Silver）</h3>
+      <p>最廣泛流通的系列，以銀色 Prizm 光澤為招牌。價格親民，適合新手入門，每年配合新人球季推出。2025 Panini Prizm 是最後一屆 Panini 出品。</p>
+    </div>
+    <div class="card-type-item">
+      <div class="card-type-tier tier-mid">中階收藏</div>
+      <h3>平行卡（Parallels / Rainbow）</h3>
+      <p>同一張卡印製不同顏色版本（金、藍、紫、紅…），顏色越稀有印量越少。收藏者追求「彩虹收集」，即集齊同一球員的所有顏色版本。</p>
+    </div>
+    <div class="card-type-item">
+      <div class="card-type-tier tier-top">頂級稀有</div>
+      <h3>親筆簽名新人卡（RPA）</h3>
+      <p>Rookie Patch Auto — 球員菜鳥年的親筆簽名卡，並附有球員實際上場使用過的球衣布料。頂尖新人 RPA 動輒數千至數萬美元。</p>
+    </div>
+    <div class="card-type-item">
+      <div class="card-type-tier tier-top">頂級稀有</div>
+      <h3>1/1 獨一無二卡（One-of-One）</h3>
+      <p>全球只有一張的絕版卡，是 Prizm 系列最高層級（Black Prizm）。收藏家視其為「聖杯」，一旦流通市場即引發激烈競標。</p>
+    </div>
+  </div>
+
+  <div class="hot-box">
+    <h3>🔥 最熱門的收藏方向</h3>
+    <div class="hot-item">
+      <div class="hot-num">1</div>
+      <div class="hot-item-text"><strong>新人卡（Rookie Card）</strong> — 球員生涯第一年的卡，若球員後來成名身價暴漲，是投資性最強的卡種</div>
+    </div>
+    <div class="hot-item">
+      <div class="hot-num">2</div>
+      <div class="hot-item-text"><strong>頂級 QB 卡</strong> — Mahomes、Allen、Jackson 等人的卡始終高需求，保值性強</div>
+    </div>
+    <div class="hot-item">
+      <div class="hot-num">3</div>
+      <div class="hot-item-text"><strong>彩虹收集（Rainbow Chase）</strong> — 集齊愛隊或愛將的所有平行顏色版本，是許多收藏家的長期目標</div>
+    </div>
+    <div class="hot-item">
+      <div class="hot-num">4</div>
+      <div class="hot-item-text"><strong>PSA 鑑定卡</strong> — 經第三方評級的高分卡（PSA 10 Gem Mint）流通性佳，更具投資與收藏雙重價值</div>
+    </div>
+  </div>
+
+  <div class="cards-note">
+    📌 2026 年 4 月起，NFL 球員卡授權將從 Panini 正式轉交給 Topps / Fanatics，使 2025 Panini Prizm 成為極具歷史意義的最後一版，對收藏家而言具備額外紀念價值。
+  </div>
+</div>
+
+
+<!-- ========= 熱門對戰 ========= -->
+<div id="rivalry" class="section">
+  <div class="section-title">熱門<span>對戰</span></div>
+  <div class="section-desc">NFL 有豐富的世仇宿敵文化（Rivalry），同區對決每年碰兩次更是必看。了解這些經典對戰，才算真正入門 NFL。</div>
+
+  <!-- 重要比賽時段 -->
+  <div style="margin-bottom:32px">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--nfl-red);font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--nfl-border)">📺 重要比賽時段與節目</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+        <div style="background:rgba(30,80,200,.25);padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">🌙</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#8ab8ff">Sunday Night Football (SNF)</div>
+            <div style="font-size:11px;color:var(--nfl-muted)">NBC · 每週日晚間 8:20 ET</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--nfl-muted);line-height:1.7">
+          全聯盟收視率最高的常規賽時段，被稱為「美國的黃金時間」。聯盟刻意把最精彩的對陣排在這個時段，每年播出 18 場。採彈性排程制，可在開賽前六天替換為更具吸引力的比賽。
+          <div style="margin-top:8px;color:#8ab8ff;font-size:11px">🏆 NFC East 對決（如牛仔 vs 老鷹）是 SNF 史上播出最多次的經典組合</div>
+        </div>
+      </div>
+
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+        <div style="background:rgba(255,100,20,.2);padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">🏈</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#ffa060">Monday Night Football (MNF)</div>
+            <div style="font-size:11px;color:var(--nfl-muted)">ESPN / ABC · 每週一晚間 8:15 ET</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--nfl-muted);line-height:1.7">
+          始於 1970 年，是 NFL 歷史最悠久的黃金時段賽事，已成為美國流行文化的一部分。每週一場，整個賽季共 17 場。2023 年起加入彈性排程，可機動調整對陣組合以維持精彩度。
+          <div style="margin-top:8px;color:#ffa060;font-size:11px">📡 同時在 ESPN 與 ABC 兩個頻道播出，觸及率極廣</div>
+        </div>
+      </div>
+
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+        <div style="background:rgba(20,160,80,.2);padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">⚡</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#60d090">Thursday Night Football (TNF)</div>
+            <div style="font-size:11px;color:var(--nfl-muted)">Prime Video · 每週四晚間 8:15 ET</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--nfl-muted);line-height:1.7">
+          目前由 Amazon Prime Video 獨家直播（第 2–17 週），是第一個由串流平台獨家播出的主要美國職業運動賽事。第一週開季賽由 NBC 播出。爭議點在於球員休息只有 4 天，傷病風險略高。
+          <div style="margin-top:8px;color:#60d090;font-size:11px">🎬 Prime Video 獨家轉播，需訂閱才能收看</div>
+        </div>
+      </div>
+
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+        <div style="background:rgba(200,168,64,.15);padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">🦃</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--nfl-gold)">感恩節三連戰 Thanksgiving</div>
+            <div style="font-size:11px;color:var(--nfl-muted)">每年 11 月第四個週四</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--nfl-muted);line-height:1.7">
+          美國最重要的家庭節日與 NFL 的完美結合，一天三場比賽是標配。底特律獅子（自 1934 年）與達拉斯牛仔（自 1966 年）是固定主場隊，第三場為輪換制。2023 年起新增黑色星期五（Black Friday）特別賽，現已成為年度慣例。
+          <div style="margin-top:8px;color:var(--nfl-gold);font-size:11px">🦃 官方名稱為「約翰·馬登感恩節經典賽」，以傳奇教練 John Madden 命名</div>
+        </div>
+      </div>
+
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+        <div style="background:rgba(220,50,50,.15);padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">🎄</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#ff8080">聖誕節賽事 Christmas Games</div>
+            <div style="font-size:11px;color:var(--nfl-muted)">每年 12 月 25 日</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--nfl-muted);line-height:1.7">
+          近年來迅速成長的新傳統，通常安排 2–3 場比賽在聖誕節播出。2024 年聖誕節賽事由 Netflix 首次直播，吸引全球觀眾。賽事通常安排具話題性的強強對決或季後賽有望球隊。
+          <div style="margin-top:8px;color:#ff8080;font-size:11px">🌍 Netflix 轉播使這個時段走向全球化</div>
+        </div>
+      </div>
+
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+        <div style="background:rgba(100,60,200,.2);padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="font-size:22px">🌍</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:#b090ff">國際賽 International Games</div>
+            <div style="font-size:11px;color:var(--nfl-muted)">倫敦 / 慕尼黑 / 墨西哥城 / 巴西 等</div>
+          </div>
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--nfl-muted);line-height:1.7">
+          NFL 積極向全球拓展，每年在美國境外舉辦多場正規賽。英國倫敦是最固定的場地，德國慕尼黑、西班牙馬德里、墨西哥城也是熱門地點。2026 賽季更首次在澳洲墨爾本、巴西里約舉辦。
+          <div style="margin-top:8px;color:#b090ff;font-size:11px">📍 2026 賽季共 9 場海外賽，是史上最多</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 經典 Rivalry -->
+  <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--nfl-red);font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--nfl-border)">🔥 經典世仇對決（Rivalries）</div>
+
+  <!-- Rivalry cards -->
+  <div style="display:grid;gap:14px">
+
+    <!-- 1 Steelers vs Ravens -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#FFB612;width:5px;flex-shrink:0"></div>
+        <div style="background:#241773;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">⚒️ 匹茲堡鋼人 vs 🦅 巴爾的摩烏鴉</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">Pittsburgh Steelers vs Baltimore Ravens</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(255,182,18,.15);color:#FFB612;border:1px solid rgba(255,182,18,.3)">AFC 北區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(208,48,32,.15);color:#f08070;border:1px solid rgba(208,48,32,.3)">頂級世仇</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            現役 NFL 最激烈的世仇對決之一。兩隊相距僅 4 小時車程，城市之間充滿敵意。以強悍防守著稱的兩隊每年碰面兩次，幾乎每場都是 AFC 北區甚至季後賽名額的關鍵決戰。比賽身體碰撞激烈，球員之間存在深度個人恩怨。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 鋼人在整體系列賽中佔優，但近年烏鴉以 Lamar Jackson 為核心逐漸拉近差距</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Chiefs vs Raiders -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#E31837;width:5px;flex-shrink:0"></div>
+        <div style="background:#000;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">👑 堪薩斯城酋長 vs ☠️ 拉斯維加斯突擊者</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">Kansas City Chiefs vs Las Vegas Raiders</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(74,136,32,.15);color:#a0d860;border:1px solid rgba(74,136,32,.3)">AFC 西區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(200,168,64,.15);color:var(--nfl-gold);border:1px solid rgba(200,168,64,.3)">歷史名局</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            AFC 西區最具歷史的對決，起源可追溯至 1960 年代 AFL 時期。兩隊在 1970 年代均曾稱霸聯盟，留下大量爭議性時刻。雖然突擊者近年成績不佳，但每當主客場對換，仍是球迷最期待的比賽之一。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 Mahomes 時代酋長對突擊者壓倒性優勢，但突擊者球迷不服輸的性格讓比賽依然火爆</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Cowboys vs Eagles -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#003594;width:5px;flex-shrink:0"></div>
+        <div style="background:#004C54;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">⭐ 達拉斯牛仔 vs 🦅 費城老鷹</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">Dallas Cowboys vs Philadelphia Eagles</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(136,34,85,.15);color:#f0a0c8;border:1px solid rgba(136,34,85,.3)">NFC 東區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(208,48,32,.15);color:#f08070;border:1px solid rgba(208,48,32,.3)">頂級世仇</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            NFC 東區最具代表性的世仇，充滿城市文化對立色彩：達拉斯的「美國隊」光環 vs 費城球迷的硬派草根形象。是 Sunday Night Football 史上播出最多次的對決（16 場），雙方勝負幾乎各半。兩城市球迷之間的敵意已延伸到生活層面。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 近年老鷹稱霸，2024 賽季更以超級盃冠軍一吐積怨，但牛仔球迷從不放棄</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Packers vs Bears -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#203731;width:5px;flex-shrink:0"></div>
+        <div style="background:#0B162A;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">🧀 綠灣包裝工 vs 🐻 芝加哥熊</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">Green Bay Packers vs Chicago Bears</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(192,56,112,.15);color:#f8a8cc;border:1px solid rgba(192,56,112,.3)">NFC 北區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(200,168,64,.15);color:var(--nfl-gold);border:1px solid rgba(200,168,64,.3)">NFL 最古老</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            NFL 歷史最悠久的世仇，首場比賽可追溯至 1921 年，已超過百年歷史。兩隊共有 67 名球員入選美式足球名人堂。是少數真正能跨世代傳承的 NFL 世仇，祖父輩與孫輩同仇敵愾完全正常。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 包裝工 2019–2024 年曾連勝熊隊 11 場，但近年芝加哥隨新秀 Caleb Williams 崛起，局勢正在改變</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Chiefs vs Bengals -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#E31837;width:5px;flex-shrink:0"></div>
+        <div style="background:#FB4F14;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">👑 堪薩斯城酋長 vs 🐯 辛辛那提孟加拉虎</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">Kansas City Chiefs vs Cincinnati Bengals</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(14,102,72,.15);color:#7adbb8;border:1px solid rgba(14,102,72,.3)">AFC 跨區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(40,100,180,.15);color:#8abcf8;border:1px solid rgba(40,100,180,.3)">現代新仇</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            Mahomes vs Burrow 的 QB 世紀對決催生出這個最新型的 NFL 世仇。2020 年以來兩隊在 AFC 季後賽多次碰頭，每場都充滿戲劇張力。孟加拉虎是少數能在大賽中真正挑戰酋長的球隊，雙方互有勝負。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 球迷稱 Mahomes 與 Burrow 的對決為「現代 QB 二元論」，每次碰面都是全國焦點</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Bills vs Patriots -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#00338D;width:5px;flex-shrink:0"></div>
+        <div style="background:#002244;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">🦬 水牛城比爾 vs 🧦 新英格蘭愛國者</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">Buffalo Bills vs New England Patriots</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(26,80,153,.15);color:#8abcf8;border:1px solid rgba(26,80,153,.3)">AFC 東區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(200,168,64,.15);color:var(--nfl-gold);border:1px solid rgba(200,168,64,.3)">東北角宿敵</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            AFC 東區的地域宿敵，同處美國東北角的兩支球隊有著深厚的球迷對立文化。Brady 時代愛國者長期壓制比爾，Josh Allen 崛起後局勢翻轉，比爾從積怨已久的弱者變成區域霸主。愛國者過渡期間，比爾正積極爭奪王位。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 Josh Allen 的比爾已連續多年佔據 AFC 東區龍頭，愛國者新時代能否復仇備受關注</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 49ers vs Seahawks -->
+    <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;overflow:hidden">
+      <div style="display:flex;align-items:stretch">
+        <div style="background:#AA0000;width:5px;flex-shrink:0"></div>
+        <div style="background:#002244;width:5px;flex-shrink:0"></div>
+        <div style="flex:1;padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:#fff">🏅 舊金山 49 人 vs 🦅 西雅圖海鷹</div>
+              <div style="font-size:11px;color:var(--nfl-muted);margin-top:2px">San Francisco 49ers vs Seattle Seahawks</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(160,96,16,.15);color:#f5c860;border:1px solid rgba(160,96,16,.3)">NFC 西區</span>
+              <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(40,100,180,.15);color:#8abcf8;border:1px solid rgba(40,100,180,.3)">太平洋霸主爭奪</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:13px;color:var(--nfl-muted);line-height:1.7">
+            NFC 西區最具代表性的對決，2010 年代初由 Pete Carroll（海鷹）vs Jim Harbaugh（49人）的教練世仇點燃。近年 49 人以強悍的跑動進攻和防守著稱，海鷹則以 2025 賽季超級盃冠軍重返巔峰，兩隊同區競爭更加火熱。
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#aaa">📌 2025 賽季海鷹奪冠後，兩隊西區霸主之爭將成為 NFC 最受矚目的焦點</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end rivalry cards -->
+
+  <!-- 同區對決說明 -->
+  <div style="margin-top:28px">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--nfl-red);font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--nfl-border)">📅 同區對決為什麼特別重要？</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" class="stat-mini-grid">
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;padding:14px 16px;text-align:center">
+        <div style="font-size:32px;font-family:'Bebas Neue',sans-serif;color:var(--nfl-red);line-height:1">2×</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0">每年必碰</div>
+        <div style="font-size:11px;color:var(--nfl-muted);line-height:1.5">同區對手一個賽季對戰兩次，主客場各一，分區排名直接掛鉤</div>
+      </div>
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;padding:14px 16px;text-align:center">
+        <div style="font-size:32px;font-family:'Bebas Neue',sans-serif;color:var(--nfl-red);line-height:1">1st</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0">分區第一優先</div>
+        <div style="font-size:11px;color:var(--nfl-muted);line-height:1.5">季後賽種子排名：分區冠軍優先於外卡，贏同區對手意義重大</div>
+      </div>
+      <div style="background:var(--nfl-gray);border:1px solid var(--nfl-border);border-radius:8px;padding:14px 16px;text-align:center">
+        <div style="font-size:32px;font-family:'Bebas Neue',sans-serif;color:var(--nfl-red);line-height:1">🏠</div>
+        <div style="font-size:12px;font-weight:700;color:#fff;margin:4px 0">主場優勢</div>
+        <div style="font-size:11px;color:var(--nfl-muted);line-height:1.5">分區排名高者在季後賽獲得主場優勢，對結果影響極大</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<footer>
+  NFL 入門完整指南 · 資料截至 2025–26 賽季 · 僅供入門學習參考
+</footer>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showFormation(id, btn) {
+  document.querySelectorAll('.fview').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.formation-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
